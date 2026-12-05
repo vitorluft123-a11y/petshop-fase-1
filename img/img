@@ -1,0 +1,20 @@
+import os
+from PIL import Image, ImageDraw
+
+os.makedirs("img", exist_ok=True)
+
+items = [
+    ("racao-caes.jpg", "Racao Seca Caes 10kg", (46, 125, 50)),
+    ("sache-gatos.jpg", "Sache Gatos 85g", (21, 101, 192)),
+    ("shampoo-pet.jpg", "Shampoo Pet 500ml", (0, 131, 143)),
+    ("tapete-higienico.jpg", "Tapete Higienico 30un", (106, 27, 154)),
+    ("coleira-peitoral.jpg", "Coleira Peitoral", (216, 67, 21)),
+    ("bola-mordedor.jpg", "Bola Mordedor", (198, 40, 40)),
+]
+
+for fname, label, color in items:
+    img = Image.new("RGB", (400, 300), color)
+    d = ImageDraw.Draw(img)
+    d.rectangle([16, 16, 384, 284], outline=(255, 255, 255), width=3)
+    d.text((36, 135), label, fill=(255, 255, 255))
+    img.save(os.path.join("img", fname), quality=85)
